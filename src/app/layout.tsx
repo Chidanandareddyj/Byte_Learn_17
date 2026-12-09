@@ -44,10 +44,27 @@ const caveat = localFont({
    Gujarati) fall back to the OS's installed Noto/system fonts via the
    font stacks in globals.css. next/font Noto loaders broke the build. */
 
+const SITE_URL = "https://bytelearn17.vercel.app";
+const SITE_TITLE = "ByteLearn — Ask it. Learn it.";
+const SITE_DESCRIPTION =
+  "Turn any question into a chalkboard-style animated lesson, narrated in English, Hindi, Telugu, Tamil, Kannada, Malayalam, Bengali, Marathi or Gujarati.";
+
 export const metadata: Metadata = {
-  title: "ByteLearn — Ask it. Learn it.",
-  description:
-    "Turn any question into a chalkboard-style animated lesson, narrated in English, Hindi, Telugu, Tamil, Kannada, Malayalam, Bengali, Marathi or Gujarati.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "ByteLearn",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

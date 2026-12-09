@@ -2,7 +2,15 @@
 
 AI-powered visual lessons: a prompt becomes a Manim video with narration.
 
-This package is the **Vercel app** (Next.js 15). Slow generation runs on EC2. See [`Byte_Learn_17_backend/README.md`](../Byte_Learn_17_backend/README.md).
+**Live:** [bytelearn17.vercel.app](https://bytelearn17.vercel.app) · **Backend repo:** [Chidanandareddyj/Byte_Learn_17_backend](https://github.com/Chidanandareddyj/Byte_Learn_17_backend)
+
+This repository is the **Vercel app** (Next.js 15). Slow generation runs on EC2. See the [backend README](https://github.com/Chidanandareddyj/Byte_Learn_17_backend#readme).
+
+![ByteLearn: three steps on the board](docs/screenshots/how-it-works.png)
+
+> **Status:** the live site only queues lessons. Generation needs the EC2 worker from the backend repo to be running. If it is stopped, new lessons stay queued.
+>
+> **Narration language:** the worker currently narrates in English only. Non-English prompts fail before planning (see the backend README).
 
 ## Architecture
 
@@ -32,6 +40,7 @@ Prisma migrations live in this package (`prisma/`). The worker copies the schema
 ## Tech stack
 
 - Next.js 15, React 19, Tailwind
+- Supabase (storage for audio and video only; used by the EC2 worker)
 - Clerk authentication
 - Prisma + PostgreSQL
 - TanStack Query for polling
@@ -72,7 +81,7 @@ Vercel needs:
 | `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL` | `/dashboard` |
 | `NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL` | `/dashboard` |
 
-Cursor, Deepgram, Supabase storage, and renderer secrets belong on EC2 only. See the backend README.
+Cursor, Deepgram, Supabase storage, and renderer secrets belong on EC2 only. See the [backend README](https://github.com/Chidanandareddyj/Byte_Learn_17_backend#environment).
 
 ## Database schema
 
@@ -118,4 +127,4 @@ npx prisma migrate deploy
 1. Run `npx prisma migrate deploy` against production Postgres.
 2. Keep `DATABASE_URL` and Clerk variables on Vercel.
 3. Remove worker-only variables from Vercel (`WORKER_URL`, `VIDEO_WEBHOOK_SECRET`, `CURSOR_API_KEY`, `DEEPGRAM_API_KEY`, `ENABLE_TTS`, `BACKEND_URL`, `APP_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `MUX_BUCKET_NAME`, GitHub Models / Gemini / ElevenLabs keys).
-4. Deploy this Next.js app. Deploy the EC2 stack from `Byte_Learn_17_backend`.
+4. Deploy this Next.js app. Deploy the EC2 stack from [`Byte_Learn_17_backend`](https://github.com/Chidanandareddyj/Byte_Learn_17_backend).
