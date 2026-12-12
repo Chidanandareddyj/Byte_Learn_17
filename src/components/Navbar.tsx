@@ -66,7 +66,7 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
   if (variant === "landing") {
     return (
       <nav className="fixed inset-x-0 top-0 z-[100] border-b border-line/50 bg-slate/75 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center gap-8 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center gap-4 px-4 sm:gap-8 sm:px-8 lg:px-12">
           <Wordmark />
 
           <div className="ml-2 hidden items-center gap-7 md:flex">
@@ -93,7 +93,7 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
               </Link>
               <Link
                 href="/sign-up"
-                className="btn-pill btn-pill-primary h-[42px] px-4 text-sm sm:px-5 sm:text-[15px]"
+                className="btn-pill btn-pill-primary hidden h-[42px] px-4 text-sm min-[420px]:inline-flex sm:px-5 sm:text-[15px]"
                 onClick={closeMenu}
               >
                 Start learning
@@ -114,13 +114,13 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="absolute inset-x-0 top-full border-b border-line bg-slate/95 px-5 py-5 shadow-2xl backdrop-blur-md md:hidden">
+          <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-line bg-slate px-5 py-5 shadow-2xl md:hidden">
             <div className="flex flex-col gap-1">
               {landingLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-lg px-3 py-2.5 text-[15px] text-muted transition-colors hover:bg-chalk/5 hover:text-chalk"
+                  className="rounded-lg px-3 py-3 text-[15px] text-muted transition-colors hover:bg-chalk/5 hover:text-chalk"
                   onClick={closeMenu}
                 >
                   {link.label}
@@ -165,10 +165,10 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
   // Application navbar (dashboard, learn, etc.)
   return (
     <nav className="fixed inset-x-0 top-0 z-[100] h-[72px] border-b border-line/70 bg-slate/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-[1440px] items-center gap-6 px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-full max-w-[1440px] items-center gap-4 px-4 sm:gap-6 sm:px-8 lg:px-10">
         <Wordmark />
 
-        <div className="ml-2 hidden items-center gap-6 sm:flex">
+        <div className="ml-2 hidden items-center gap-6 md:flex">
           <Link
             href="/dashboard"
             className="text-[15px] font-bold text-chalk/85 transition-colors hover:text-chalk"
@@ -183,14 +183,14 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
           <SignedOut>
             <Link
               href="/sign-in"
-              className="hidden px-2 text-[15px] font-bold text-chalk/85 transition-colors hover:text-chalk sm:inline-flex"
+              className="hidden px-2 text-[15px] font-bold text-chalk/85 transition-colors hover:text-chalk md:inline-flex"
               onClick={closeMenu}
             >
               Log in
             </Link>
             <Link
               href="/sign-up"
-              className="btn-pill btn-pill-primary hidden h-[42px] px-5 text-[15px] sm:inline-flex"
+              className="btn-pill btn-pill-primary hidden h-[42px] px-5 text-[15px] md:inline-flex"
               onClick={closeMenu}
             >
               Start learning
@@ -204,11 +204,11 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="absolute inset-x-0 top-full border-b border-line bg-slate/95 px-5 py-5 shadow-2xl backdrop-blur-md sm:hidden">
+        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-line bg-slate px-5 py-5 shadow-2xl md:hidden">
           <div className="flex flex-col gap-1">
             <Link
               href="/dashboard"
-              className="rounded-lg px-3 py-2.5 text-[15px] text-muted transition-colors hover:bg-chalk/5 hover:text-chalk"
+              className="rounded-lg px-3 py-3 text-[15px] text-muted transition-colors hover:bg-chalk/5 hover:text-chalk"
               onClick={closeMenu}
             >
               Dashboard

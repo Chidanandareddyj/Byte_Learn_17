@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import {
   Atkinson_Hyperlegible,
@@ -44,6 +44,11 @@ const caveat = localFont({
    Gujarati) fall back to the OS's installed Noto/system fonts via the
    font stacks in globals.css. next/font Noto loaders broke the build. */
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: "ByteLearn — Ask it. Learn it.",
   description:
@@ -72,7 +77,7 @@ export default function RootLayout({
           <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Gujarati:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&display=swap" />
         </head>
         <body
-          className={`font-sans antialiased overflow-x-hidden min-h-screen`}
+          className="font-sans antialiased overflow-x-clip min-h-screen"
         >
           {/* Providers ensure TanStack Query and theming are available across the app */}
           <AppProviders>{children}</AppProviders>
