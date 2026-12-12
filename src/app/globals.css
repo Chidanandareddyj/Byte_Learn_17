@@ -71,6 +71,7 @@
 
   body {
     @apply font-sans text-base antialiased text-chalk;
+    overflow-x: clip;
     background-color: var(--slate);
     background-image: var(--noise-image),
       radial-gradient(ellipse 80% 70% at 50% 35%, var(--glow) 0%, var(--slate) 75%);
@@ -129,8 +130,9 @@
   .chip {
     display: inline-flex;
     align-items: center;
-    height: 32px;
-    padding: 0 13px;
+    justify-content: center;
+    min-height: 38px;
+    padding: 6px 13px;
     border-radius: 999px;
     border: 1.5px solid var(--chip-border);
     background: rgba(255, 255, 255, 0.53);
@@ -166,8 +168,8 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 42px;
-    padding: 0 20px;
+    min-height: 44px;
+    padding: 8px 20px;
     border-radius: 999px;
     border: 1.5px solid rgb(var(--chalk-rgb) / 0.33);
     background: transparent;
@@ -410,4 +412,18 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Small screens: thinner board frame so content keeps its width,
+   and media never forces the page wider than the viewport. */
+@media (max-width: 639px) {
+  .board {
+    border-width: 6px;
+  }
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
 }

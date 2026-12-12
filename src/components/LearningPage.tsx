@@ -84,7 +84,7 @@ export function LearningPage() {
       <div className="min-h-screen">
         <Navbar variant="app" />
         <div className="flex min-h-screen items-center justify-center" role="status">
-          <p className="hand text-[30px] text-yellow motion-safe:animate-pulse">opening your lesson…</p>
+          <p className="hand px-5 text-center text-[27px] text-yellow motion-safe:animate-pulse sm:text-[30px]">opening your lesson…</p>
         </div>
       </div>
     );
@@ -95,9 +95,9 @@ export function LearningPage() {
       <div className="flex min-h-screen flex-col">
         <Navbar variant="app" />
         <div className="flex flex-1 items-center justify-center px-5 pt-[72px]">
-          <div className="board w-full max-w-[520px] px-8 py-10 text-center">
-            <p className="hand text-[30px] text-pink">hmm, this page of the notebook is blank</p>
-            <h1 className="mt-2 font-serif italic text-[34px] text-chalk">We couldn&apos;t find that lesson</h1>
+          <div className="board w-full max-w-[520px] px-5 py-8 text-center sm:px-8 sm:py-10">
+            <p className="hand text-[26px] leading-tight text-pink sm:text-[30px]">hmm, this page of the notebook is blank</p>
+            <h1 className="mt-2 font-serif italic text-[29px] leading-tight text-chalk sm:text-[34px]">We couldn&apos;t find that lesson</h1>
             <p className="mt-2 text-muted-foreground">The link may be wrong, or the lesson was removed.</p>
             <Link href="/dashboard" className="btn-pill btn-pill-primary mt-6">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to my notebook
@@ -150,7 +150,7 @@ export function LearningPage() {
     <div className="min-h-screen">
       <Navbar variant="app" />
 
-      <main className="mx-auto mt-[72px] grid max-w-[1440px] gap-8 px-5 py-7 sm:px-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-12">
+      <main className="mx-auto mt-[72px] grid w-full max-w-[1440px] gap-7 px-4 py-6 sm:gap-8 sm:px-8 sm:py-7 md:max-w-3xl lg:max-w-[1440px] lg:grid-cols-[minmax(0,1fr)_400px] lg:px-12">
         {/* Player + lesson */}
         <section className="min-w-0">
           <div className="board relative aspect-video overflow-hidden">
@@ -158,7 +158,7 @@ export function LearningPage() {
               <CustomVideoPlayer url={video.videoUrl} onProgress={setPlayback} />
             ) : isFailed ? (
               <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-                <p className="hand text-[34px] text-pink">this lesson didn&apos;t finish drawing</p>
+                <p className="hand text-[28px] leading-tight text-pink sm:text-[34px]">this lesson didn&apos;t finish drawing</p>
                 <p className="mt-2 max-w-[520px] text-muted-foreground">
                   {video.errorMessage || "Something went wrong while making the video."}
                 </p>
@@ -169,12 +169,12 @@ export function LearningPage() {
             ) : (
               <div className="relative flex h-full flex-col items-center justify-center">
                 <PythagorasFigure className="h-[55%] w-auto opacity-40 motion-safe:animate-pulse" />
-                <p className="hand mt-2 text-[30px] text-yellow">{generationStageLabel(video.stage)}…</p>
+                <p className="hand mt-2 px-4 text-center text-[25px] leading-tight text-yellow sm:text-[30px]">{generationStageLabel(video.stage)}…</p>
                 <div className="absolute inset-x-5 bottom-5">
                   <div className="h-1.5 overflow-hidden rounded-full bg-chalk/15">
                     <div className="h-full rounded-full bg-yellow transition-all duration-500" style={{ width: `${getProgressPercentage()}%` }} />
                   </div>
-                  <div className="mt-2 flex justify-between mono-label">
+                  <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 mono-label">
                     <span>{video.status === "QUEUED" ? "Waiting for a free board" : "Drawing your lesson"}</span>
                     <span>{formatTime(elapsedTime)} elapsed</span>
                   </div>
@@ -183,19 +183,19 @@ export function LearningPage() {
             )}
           </div>
 
-          <div className="mt-5 flex flex-wrap items-start gap-4">
+          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
             <div className="min-w-0 flex-1">
-              <h1 className="font-serif italic text-[30px] leading-tight text-chalk sm:text-[34px]">{video.title || video.prompt}</h1>
+              <h1 className="break-words font-serif italic text-[27px] leading-tight text-chalk sm:text-[34px]">{video.title || video.prompt}</h1>
               <p className="mt-1.5 text-muted-foreground">
                 Created {format(new Date(video.createdAt || Date.now()), "MMM d, yyyy")}
                 {inProgress && " · still drawing, this page updates by itself"}
               </p>
             </div>
             <div className="flex gap-2.5">
-              <button type="button" className="btn-pill" disabled title="Download is coming soon">
+              <button type="button" className="btn-pill flex-1 sm:flex-none" disabled title="Download is coming soon">
                 <Download className="h-4 w-4" aria-hidden="true" /> Save
               </button>
-              <button type="button" className="btn-pill" onClick={share}>
+              <button type="button" className="btn-pill flex-1 sm:flex-none" onClick={share}>
                 {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Share2 className="h-4 w-4" aria-hidden="true" />}
                 {copied ? "Link copied" : "Share"}
               </button>
@@ -220,7 +220,7 @@ export function LearningPage() {
         </section>
 
         {/* Chapters, notes, quiz */}
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <div className="rounded-[14px] border-[1.5px] border-line bg-board p-3">
             <p className="mono-label px-3 pb-1 pt-1">Chapters</p>
             {chapters.length > 0 ? (
@@ -243,7 +243,7 @@ export function LearningPage() {
             )}
           </div>
 
-          <div className="paper px-5 pb-8 pt-8 leading-[32px]">
+          <div className="paper px-4 pb-7 pt-7 leading-[32px] sm:px-5 sm:pb-8 sm:pt-8">
             <h2 className="hand text-[26px] leading-[32px] text-[#D9534F]">Notes (live transcript)</h2>
             {transcript.length > 0 ? (
               <div className="max-h-[360px] overflow-y-auto pr-1">
@@ -294,11 +294,11 @@ export function LearningPage() {
           if (e.target === e.currentTarget) quizRef.current?.close();
         }}
       >
-        <div className="relative px-8 pb-8 pt-8 leading-[32px]">
+        <div className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto px-5 pb-6 pt-7 leading-[32px] sm:px-8 sm:pb-8 sm:pt-8">
           <button
             type="button"
             onClick={() => quizRef.current?.close()}
-            className="absolute right-4 top-4 rounded-full p-1 text-pen hover:bg-pen/10"
+            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-pen hover:bg-pen/10 sm:right-4 sm:top-4"
             aria-label="Close"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -388,7 +388,7 @@ function CustomVideoPlayer({ url, onProgress }: { url: string; onProgress?: (fra
                 controlsList="nodownload"
             />
 
-            <div className={`absolute inset-x-0 bottom-0 z-20 flex items-center gap-3.5 bg-gradient-to-t from-black/60 to-transparent px-4 pb-3.5 pt-8 transition-opacity duration-300 ${isPlaying ? 'opacity-0 group-hover:opacity-100 focus-within:opacity-100' : 'opacity-100'}`}>
+            <div className={`absolute inset-x-0 bottom-0 z-20 flex items-center gap-2.5 bg-gradient-to-t from-black/60 to-transparent px-3 pb-3 pt-8 sm:gap-3.5 sm:px-4 sm:pb-3.5 transition-opacity duration-300 ${isPlaying ? 'opacity-0 group-hover:opacity-100 focus-within:opacity-100' : 'opacity-100'}`}>
                 <button
                     type="button"
                     onClick={(e) => { e.stopPropagation(); togglePlay(); }}
@@ -397,9 +397,9 @@ function CustomVideoPlayer({ url, onProgress }: { url: string; onProgress?: (fra
                 >
                     {isPlaying ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
                 </button>
-                <span className="mono-label !text-chalk">{formatTime(currentTime)} / {formatTime(duration)}</span>
+                <span className="mono-label shrink-0 !text-[11px] !text-chalk sm:!text-[12px]">{formatTime(currentTime)} / {formatTime(duration)}</span>
                 <div
-                    className="relative h-1.5 flex-1 cursor-pointer rounded-full bg-white/20"
+                    className="relative h-2 min-w-0 flex-1 cursor-pointer rounded-full bg-white/20 sm:h-1.5"
                     role="slider"
                     aria-label="Seek"
                     aria-valuemin={0}
@@ -418,7 +418,7 @@ function CustomVideoPlayer({ url, onProgress }: { url: string; onProgress?: (fra
                 <button
                     type="button"
                     onClick={(e) => { e.stopPropagation(); videoElement?.requestFullscreen?.(); }}
-                    className="text-chalk hover:text-yellow"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center text-chalk hover:text-yellow"
                     aria-label="Full screen"
                 >
                     <Maximize className="h-5 w-5" aria-hidden="true" />
@@ -427,7 +427,7 @@ function CustomVideoPlayer({ url, onProgress }: { url: string; onProgress?: (fra
 
             {!isPlaying && (
                 <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-yellow/90 text-slate shadow-lg">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-yellow/90 text-slate shadow-lg sm:h-16 sm:w-16">
                         <Play className="ml-1 h-7 w-7" aria-hidden="true" />
                     </div>
                 </div>
