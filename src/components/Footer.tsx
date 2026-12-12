@@ -12,9 +12,9 @@ const companyLinks = ["About", "Contact", "Privacy"];
 
 export function Footer() {
   return (
-    <footer className="relative z-10 mt-20 w-full border-t border-line/70">
-      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12">
-        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr]">
+    <footer className="relative z-10 mt-14 sm:mt-20 w-full border-t border-line/70">
+      <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
+        <div className="grid gap-10 sm:gap-12 md:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <Link
               href="/"
@@ -41,12 +41,12 @@ export function Footer() {
 
           <div>
             <h2 className="mono-label mb-5 text-chalk/80">Product</h2>
-            <ul className="space-y-3 text-[15px] text-muted">
+            <ul className="space-y-1 text-[15px] text-muted">
               {productLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="transition-colors hover:text-chalk"
+                    className="inline-block py-1.5 transition-colors hover:text-chalk"
                   >
                     {link.label}
                   </Link>
@@ -57,13 +57,13 @@ export function Footer() {
 
           <div>
             <h2 className="mono-label mb-5 text-chalk/80">Company</h2>
-            <ul className="space-y-3 text-[15px] text-muted">
+            <ul className="space-y-1 text-[15px] text-muted">
               {companyLinks.map((label) => (
                 <li key={label}>
                   <span
                     aria-disabled="true"
                     title={`${label} is coming soon`}
-                    className="inline-flex cursor-default items-center gap-2"
+                    className="inline-flex cursor-default items-center gap-2 py-1.5"
                   >
                     {label}
                     <span className="mono-label rounded-full border border-yellow/30 px-2 py-0.5 text-[9px] text-yellow/80">

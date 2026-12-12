@@ -10,7 +10,7 @@ export default function Home() {
     <div className="min-h-screen flex flex-col overflow-hidden text-chalk">
       <Navbar variant="landing" />
 
-      <div className="pt-20 w-full flex-1">
+      <div className="pt-[72px] w-full min-w-0 flex-1">
 
         <Hero />
 
