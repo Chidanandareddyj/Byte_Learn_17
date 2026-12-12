@@ -43,18 +43,18 @@ export function LoadingScreen({
       className="fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-hidden px-4 text-chalk"
       style={{ background: "radial-gradient(ellipse 80% 70% at 50% 35%, var(--glow) 0%, var(--slate) 75%)" }}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute left-[8%] top-[12%] font-serif italic text-[40px] text-blue opacity-30 -rotate-6">ζ(s) = Σ n⁻ˢ</div>
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-[12%] right-[8%] font-serif italic text-[40px] text-pink opacity-30 rotate-3">∫ e^(−x²) dx = √π</div>
+      <div aria-hidden="true" className="pointer-events-none absolute left-[8%] top-[12%] hidden font-serif italic text-[40px] text-blue opacity-30 -rotate-6 sm:block">ζ(s) = Σ n⁻ˢ</div>
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-[12%] right-[8%] hidden font-serif italic text-[40px] text-pink opacity-30 rotate-3 sm:block">∫ e^(−x²) dx = √π</div>
 
       <p className="hand text-[30px] text-yellow">{label}</p>
-      <h2 className="mt-1 text-center font-serif italic text-[40px] leading-tight md:text-[52px]">{heading}</h2>
+      <h2 className="mt-1 px-2 text-center font-serif italic text-[33px] leading-tight sm:text-[40px] md:text-[52px]">{heading}</h2>
 
-      <div className="board mt-8 flex h-[240px] w-full max-w-[560px] items-center justify-center p-6 md:h-[320px]">
+      <div className="board mt-7 flex h-[200px] w-full max-w-[560px] items-center justify-center p-5 sm:mt-8 sm:h-[240px] sm:p-6 md:h-[320px]">
         <PythagorasFigure className="h-full w-auto motion-safe:animate-pulse" />
       </div>
 
       {prompt && (
-        <p className="mt-6 max-w-[560px] text-center text-[17px] text-muted-foreground">
+        <p className="mt-6 max-w-[560px] break-words px-2 text-center text-[16px] text-muted-foreground sm:text-[17px]">
           “{prompt.length > 120 ? `${prompt.slice(0, 120)}…` : prompt}”
         </p>
       )}

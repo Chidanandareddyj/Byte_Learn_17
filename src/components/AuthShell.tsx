@@ -17,7 +17,9 @@ export const clerkAuthAppearance = {
     borderRadius: "0.75rem",
   },
   elements: {
-    card: "bg-board border border-line rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)]",
+    rootBox: "w-full",
+    cardBox: "w-full shadow-none",
+    card: "w-full bg-board border border-line rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)]",
     headerTitle: "font-serif italic font-normal text-chalk",
     headerSubtitle: "font-sans text-muted",
     formFieldLabel: "font-sans text-chalk",
@@ -42,13 +44,13 @@ export function AuthShell({
   kicker: string;
 }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-5 py-12">
+    <div className="flex min-h-dvh flex-col items-center justify-center px-4 py-8 sm:px-5 sm:py-12">
       <Wordmark />
       <p className="hand mt-8 text-[26px] text-yellow">{kicker}</p>
-      <div className="relative z-10 mt-4 w-full max-w-md">{children}</div>
+      <div className="relative z-10 mt-4 w-full min-w-0 max-w-md">{children}</div>
       <Link
         href="/"
-        className="mt-8 inline-flex items-center gap-2 text-[15px] text-muted-foreground transition-colors hover:text-chalk"
+        className="mt-8 inline-flex min-h-[44px] items-center gap-2 px-2 text-[15px] text-muted-foreground transition-colors hover:text-chalk"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to home
       </Link>

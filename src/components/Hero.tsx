@@ -45,7 +45,8 @@ export function Hero() {
       <div className="relative text-center pt-8 sm:pt-10 lg:pt-12">
         <p className="hand text-[23px] sm:text-[26px] lg:text-[28px] text-yellow">today&apos;s lesson: anything you&apos;re curious about</p>
         <h1 className="font-serif italic font-normal text-chalk text-[clamp(3rem,14vw,4rem)] sm:text-[88px] lg:text-[118px] leading-[1.05] sm:leading-none mt-1">
-          Ask it. Learn it.
+          <span className="block sm:inline">Ask it.</span>{" "}
+          <span className="block sm:inline">Learn it.</span>
         </h1>
         <svg className="mx-auto w-[min(560px,80%)] h-6" viewBox="0 0 560 24" aria-hidden="true">
           <path d="M6 14 C120 4, 300 22, 554 8" stroke="#F4D35E" strokeWidth="4" fill="none" strokeLinecap="round" opacity=".85" />
