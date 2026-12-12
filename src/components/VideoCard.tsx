@@ -32,10 +32,10 @@ export function VideoCard({ id, title, videoUrl, status, stage, errorMessage, da
         : { text: "No video", cls: "bg-chalk/10 text-muted-foreground" };
 
   return (
-    <article className="group grid grid-cols-[150px_1fr] items-center gap-4 rounded-[14px] border-[1.5px] border-line bg-board p-3 transition-colors hover:border-chalk/40">
+    <article className="group grid grid-cols-[104px_minmax(0,1fr)] items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-board p-3 transition-colors hover:border-chalk/40 min-[430px]:grid-cols-[128px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-4">
       <Link
         href={`/learn?id=${id}`}
-        className="relative block h-[96px] overflow-hidden rounded-lg bg-slate px-2.5 py-2"
+        className="relative block h-[78px] overflow-hidden rounded-lg bg-slate px-2 py-1.5 min-[430px]:h-[88px] sm:h-[96px] sm:px-2.5 sm:py-2"
         aria-label={`Open lesson: ${label}`}
         data-testid={`button-play-${id}`}
       >
@@ -52,7 +52,7 @@ export function VideoCard({ id, title, videoUrl, status, stage, errorMessage, da
       <div className="min-w-0">
         <Link
           href={`/learn?id=${id}`}
-          className="line-clamp-2 text-[16px] font-bold leading-snug text-chalk hover:underline decoration-yellow underline-offset-4"
+          className="line-clamp-2 break-words text-[15px] font-bold leading-snug text-chalk hover:underline decoration-yellow underline-offset-4 sm:text-[16px]"
           data-testid={`text-title-${id}`}
         >
           {label}
@@ -62,7 +62,7 @@ export function VideoCard({ id, title, videoUrl, status, stage, errorMessage, da
             {tag.text}
           </span>
           {inProgress && <span className="text-[13px] text-muted-foreground">{generationStageLabel(stage)}</span>}
-          <span className="mono-label !text-[11px] ml-auto">{date}</span>
+          <span className="mono-label !text-[11px] sm:ml-auto">{date}</span>
         </div>
         {isFailed && (
           <div className="mt-2 flex items-center gap-3">
@@ -75,7 +75,7 @@ export function VideoCard({ id, title, videoUrl, status, stage, errorMessage, da
               <button
                 type="button"
                 onClick={onRetry}
-                className="ml-auto inline-flex items-center gap-1.5 whitespace-nowrap text-[14px] font-bold text-pink hover:text-chalk"
+                className="ml-auto inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap text-[14px] font-bold text-pink hover:text-chalk"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" /> Try again
               </button>

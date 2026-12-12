@@ -120,7 +120,7 @@ export function Dashboard() {
     <div className="min-h-screen">
       <Navbar variant="app" />
 
-      <div className="mx-auto mt-[72px] grid max-w-[1440px] gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[200px_minmax(0,560px)_minmax(0,1fr)] lg:px-12">
+      <div className="mx-auto mt-[72px] grid w-full max-w-[1440px] gap-7 px-4 py-6 sm:gap-8 sm:px-8 sm:py-8 md:max-w-3xl lg:max-w-[1440px] lg:grid-cols-[200px_minmax(0,560px)_minmax(0,1fr)] lg:px-12">
         <aside className="hidden lg:block">
           <nav className="sticky top-[104px] space-y-1" aria-label="Dashboard sections">
             {SIDE_LINKS.map(({ Icon, label, href, active }) => (
@@ -138,12 +138,12 @@ export function Dashboard() {
           </nav>
         </aside>
 
-        <section id="composer" className="scroll-mt-28">
-          <div className="paper relative px-7 pb-7 pt-6 lg:sticky lg:top-[104px]">
-            <span className="hand absolute -top-5 right-6 rotate-3 rounded-[3px] bg-yellow px-3.5 py-0.5 text-[22px] text-slate shadow-sm">
+        <section id="composer" className="min-w-0 scroll-mt-28">
+          <div className="paper relative px-5 pb-6 pt-6 sm:px-7 sm:pb-7 lg:sticky lg:top-[104px]">
+            <span className="hand absolute -top-5 right-4 rotate-3 rounded-[3px] bg-yellow px-3.5 py-0.5 text-[20px] text-slate shadow-sm sm:right-6 sm:text-[22px]">
               New lesson
             </span>
-            <h1 className="font-serif italic text-[34px] leading-tight text-pen">What are you curious about?</h1>
+            <h1 className="font-serif italic text-[29px] leading-tight text-pen sm:text-[34px]">What are you curious about?</h1>
 
             <label htmlFor="input-prompt" className="sr-only">Your question</label>
             <textarea
@@ -154,7 +154,7 @@ export function Dashboard() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) handleGenerate();
               }}
-              className="mt-4 h-32 w-full resize-none bg-transparent font-hand text-[27px] leading-[32px] text-pen placeholder:text-pen/45 outline-none"
+              className="mt-4 h-32 w-full resize-none bg-transparent font-hand text-[24px] leading-[32px] text-pen placeholder:text-pen/45 outline-none sm:text-[27px]"
               data-testid="input-prompt"
               disabled={generateMutation.isPending}
             />
@@ -218,7 +218,7 @@ export function Dashboard() {
 
         <section id="notebook" className="min-w-0 scroll-mt-28">
           <div className="mb-4 flex items-center gap-3">
-            <h2 className="font-serif italic text-[30px] text-chalk">My notebook</h2>
+            <h2 className="font-serif italic text-[27px] text-chalk sm:text-[30px]">My notebook</h2>
             {videos.length > 0 && <span className="mono-label">{videos.length} lessons</span>}
           </div>
 
@@ -229,7 +229,7 @@ export function Dashboard() {
               ))}
             </div>
           ) : isError ? (
-            <div className="rounded-[14px] border-[1.5px] border-dashed border-pink/50 bg-board p-8 text-center">
+            <div className="rounded-[14px] border-[1.5px] border-dashed border-pink/50 bg-board p-6 text-center sm:p-8">
               <p className="hand text-[26px] text-pink">we couldn&apos;t open your notebook</p>
               <p className="mt-1 text-muted-foreground">Check your connection and try again.</p>
               <button type="button" onClick={() => refetch()} className="btn-pill mt-4">
@@ -253,7 +253,7 @@ export function Dashboard() {
               ))}
             </div>
           ) : (
-            <div className="rounded-[14px] border-[1.5px] border-dashed border-line bg-board p-10 text-center">
+            <div className="rounded-[14px] border-[1.5px] border-dashed border-line bg-board p-7 text-center sm:p-10">
               <Clock className="mx-auto h-8 w-8 text-yellow" aria-hidden="true" />
               <p className="hand mt-3 text-[28px] text-yellow">no lessons yet</p>
               <p className="mt-1 text-muted-foreground">Ask your first question on the notebook page and it will show up here.</p>
